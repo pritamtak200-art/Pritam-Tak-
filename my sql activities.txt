@@ -1,0 +1,51 @@
+CREATE TABLE students (
+  Roll_No INT PRIMARY KEY,
+  Name VARCHAR(30) NOT NULL,
+  Phone_Number VARCHAR(15),
+  City VARCHAR(20),
+  Marks INT
+);
+
+INSERT INTO students VALUES
+  (3, 'Rohan', '9000012345', 'Pune', 82),
+  (11, 'Sneha', '9000023456', 'Mumbai', 91),
+  (24, 'Omkar', '9000034567', 'Nagpur', 76);
+
+SELECT * FROM students;
+SELECT AVG(Marks) AS Average_Marks FROM students;
+
+CREATE TABLE department (
+  dept_id INT PRIMARY KEY,
+  dept_name VARCHAR(30)
+);
+
+CREATE TABLE employee (
+  emp_id INT PRIMARY KEY,
+  emp_name VARCHAR(30),
+  dept_id INT
+);
+
+INSERT INTO department VALUES
+  (101, 'HR'),
+  (102, 'Finance'),
+  (103, 'Data Science'),
+  (104, 'Sales');
+
+INSERT INTO employee VALUES
+  (1, 'Pritam', 103),
+  (2, 'om', 101),
+  (3, 'sanket', 102),
+  (4, 'Sahil', 103),
+  (5, 'tushar', 105);
+
+SELECT employee.emp_id, employee.emp_name, department.dept_name
+FROM employee
+INNER JOIN department ON employee.dept_id = department.dept_id;
+
+SELECT employee.emp_id, employee.emp_name, department.dept_name
+FROM employee
+LEFT JOIN department ON employee.dept_id = department.dept_id;
+
+SELECT employee.emp_id, employee.emp_name, department.dept_name
+FROM employee
+RIGHT JOIN department ON employee.dept_id = department.dept_id;
